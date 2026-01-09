@@ -6,11 +6,11 @@
 #    By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/05 16:07:24 by soochoi           #+#    #+#              #
-#    Updated: 2026/01/07 17:06:26 by soochoi          ###   ########.fr        #
+#    Updated: 2026/01/09 15:28:34 by soochoi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = 
+NAME = ClapTrap
 
 HEADER_DIR = ./include/
 HEADER_LIST = ClapTrap.hpp

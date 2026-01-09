@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:09:14 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/07 17:07:10 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/09 15:31:13 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,22 @@
 
 int	main(void)
 {
-	Fixed a;
-	Fixed b( a );
-	Fixed c;
+	ClapTrap test("test");
 
-	c = b;
+	test.attack("enemy");
+	test.beRepaired(10);
+	test.beRepaired(10);
+	test.beRepaired(10);
+	test.attack("enemy");
+	test.beRepaired(10);
+	test.beRepaired(10);
+	test.beRepaired(10);
+	test.attack("enemy");
+	test.beRepaired(10);
+	test.beRepaired(10);
+	test.attack("enemy");
+	test.takeDamage(200);
+	test.beRepaired(10);
 
-	std::cout << a.getRawBits() << std::endl;
-	std::cout << b.getRawBits() << std::endl;
-	std::cout << c.getRawBits() << std::endl;
 	return (0);
 }
