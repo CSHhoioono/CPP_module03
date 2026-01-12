@@ -6,21 +6,49 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:07:26 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/09 15:39:33 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/12 15:37:15 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap(std::string name) : name_(name), hitPoint_(10),\
+ClapTrap::ClapTrap() : name_("no_name"), hitPoint_(10),\
 					energyPoint_(10), attackDamage_(0)
 {
-	std::cout << "ClapTrap " << this->name_ << " has been created.\n" << std::endl;
+	std::cout << "Default constructor>> " << "ClapTrap "\
+		<< this->name_ << " has been created.\n" << std::endl;
+
+}
+
+ClapTrap::ClapTrap(const std::string name) : name_(name), hitPoint_(10),\
+					energyPoint_(10), attackDamage_(0)
+{
+	std::cout << "String constructor>> " << "ClapTrap "\
+		<< this->name_ << " has been created.\n" << std::endl;
+}
+
+ClapTrap::ClapTrap(const ClapTrap& copyObj)
+{
+	*this = copyObj;
+	std::cout << "Copy constructor>> " << "ClapTrap "\
+		<< this->name_ << " has been created.\n" << std::endl;
+}
+
+ClapTrap&	ClapTrap::operator=(const ClapTrap& copyObj)
+{
+	this->name_ = copyObj.name_;
+	this->hitPoint_ = copyObj.hitPoint_;
+	this->energyPoint_ = copyObj.energyPoint_;
+	this->attackDamage_ = copyObj.attackDamage_;
+
+	std::cout << "Copy assignment operator called" << std::endl;
+	return (*this);
 }
 
 ClapTrap::~ClapTrap()
 {
-	std::cout << "\nClapTrap " << this->name_ << " has been destroyed." << std::endl;
+	std::cout << "\nDestructor>> " << "ClapTrap "\
+		<< this->name_ << " has been destroyed." << std::endl;
 }
 
 //A function that can be used if another function can be implemented.
