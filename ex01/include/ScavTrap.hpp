@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:41:59 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/12 17:40:09 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/13 15:32:49 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ class	ScavTrap : public ClapTrap
 		ScavTrap(const ScavTrap& copyObj);
 		ScavTrap&	operator=(const ScavTrap& copyObj);
 		virtual ~ScavTrap();
-		void	attack(const std::string& target);
+		virtual void	attack(const std::string& target);
 		void	guardGate();
 };
 
