@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:07:26 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/13 15:54:02 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/14 14:24:10 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ ClapTrap&	ClapTrap::operator=(const ClapTrap& copyObj)
 	return (*this);
 }
 
-virtual ClapTrap::~ClapTrap()
+ClapTrap::~ClapTrap()
 {
 	std::cout << "\nDestructor>> " << "ClapTrap "\
 		<< this->name_ << " has been destroyed." << std::endl;
@@ -66,7 +66,7 @@ virtual ClapTrap::~ClapTrap()
 // 	return (true);
 // }
 
-virtual void	ClapTrap::attack(const std::string& target)
+void	ClapTrap::attack(const std::string& target)
 {
 	if (this->hitPoint_ == 0)
 	{
