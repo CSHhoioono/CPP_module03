@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:41:39 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/14 14:26:40 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/15 16:01:30 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,18 +57,35 @@ ScavTrap::~ScavTrap()
 		<< this->name_ << " has been destroyed." << std::endl;
 }
 
-void	ScavTrap::attack(const std::string& target)
+bool	ScavTrap::isWorking() const
 {
 	if (this->hitPoint_ == 0)
 	{
 		std::cout << "ScavTrap " << this->name_ << " has no hitPoint." << std::endl;
-		return ;
+		return (false);
 	}
 	if (this->energyPoint_ == 0)
 	{
 		std::cout << "ScavTrap " << this->name_ << " has no energyPoint." << std::endl;
-		return ;
+		return (false);
 	}
+	return (true);
+}
+
+void	ScavTrap::showStatus() const
+{
+	std::cout << "Type: " << "ScavTrap" << std::endl;
+	std::cout << "Name: " << this->name_ << std::endl;
+	std::cout << "HP(Hit Point): " << this->hitPoint_ << std::endl;
+	std::cout << "EP(Energy Point): " << this->energyPoint_ << std::endl;
+	std::cout << "AttackDamage: " << this->attackDamage_ << std::endl;
+	std::cout << "GateKeeperMode: " << this->gateKeeperMode << std::endl;
+}
+
+void	ScavTrap::attack(const std::string& target)
+{
+	if (this->isWorking() == false)
+		return ;
 	this->energyPoint_ -= 1;
 	//need to add that it causes its target to lose <attack damage> hit points.
 	std::cout << "ScavTrap " << this->name_ << " attacks " << target\
@@ -77,16 +94,8 @@ void	ScavTrap::attack(const std::string& target)
 
  void	ScavTrap::guardGate()
 {
-	if (this->hitPoint_ == 0)
-	{
-		std::cout << "ScavTrap " << this->name_ << " has no hitPoint." << std::endl;
+	if (this->isWorking() == false)
 		return ;
-	}
-	if (this->energyPoint_ == 0)
-	{
-		std::cout << "ScavTrap " << this->name_ << " has no energyPoint." << std::endl;
-		return ;
-	}
 	if (this->gateKeeperMode == false)
 	{
 		this->gateKeeperMode = true;

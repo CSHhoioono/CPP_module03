@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:11:13 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/12 15:37:08 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/15 16:09:22 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,14 @@ class ClapTrap
 		unsigned int	hitPoint_;
 		unsigned int	energyPoint_;
 		unsigned int	attackDamage_;
-		// bool	isWorking();
 	public:
 		ClapTrap();
 		ClapTrap(const std::string name);
 		ClapTrap(const ClapTrap& copyObj);
 		ClapTrap&	operator=(const ClapTrap& copyObj);
 		~ClapTrap();
+		bool	isWorking() const;
+		void	showStatus(void) const;
 		void	attack(const std::string& target);
 		void	takeDamage(unsigned int amount);
 		void	beRepaired(unsigned int amout);

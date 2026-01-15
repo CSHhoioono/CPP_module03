@@ -6,48 +6,57 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:09:14 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/14 16:53:31 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/15 17:09:35 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "FragTrap.hpp"
 
+static void	print_msg(std::string msg)
+{
+	std::cout << std::endl << "****************************"\
+		<< msg << "****************************" << std::endl;
+}
+
 //test case
 int	main(void)
 {
+	print_msg("ClapTrap_Constructor");
 	ClapTrap	Cno_name;
 	ClapTrap	Ctest("Ctest");
 	ClapTrap	CcopyObj(Ctest);
 
-	ScavTrap	Sno_name;
-	ScavTrap	Stest("Stest");
-	ScavTrap	ScopyObj(Stest);
+	print_msg("FragTrap_Constructor");
+	FragTrap	Fno_name;
+	FragTrap	Ftest("Ftest");
+	FragTrap	FcopyObj(Ftest);
 
-	std::cout << "<<Test attack message>>" << std::endl;
-	Cno_name.attack("test");
-	Ctest.attack("test");
-	CcopyObj.attack("test");
+	print_msg("ClapTrap_Status");
+	Cno_name.showStatus();
+	std::cout << std::endl << std::endl;
+	Ctest.showStatus();
+	std::cout << std::endl << std::endl;
+	CcopyObj.showStatus();
 	std::cout << std::endl << std::endl;
 
-	Sno_name.attack("test");
-	Stest.attack("test");
-	ScopyObj.attack("test");
+	print_msg("FragTrap_Status");
+	Fno_name.showStatus();
+	std::cout << std::endl << std::endl;
+	Ftest.showStatus();
+	std::cout << std::endl << std::endl;
+	FcopyObj.showStatus();
 	std::cout << std::endl << std::endl;
 
-	Cno_name.takeDamage(50);
-	Sno_name.takeDamage(50);
+	print_msg("FragTrap_highFiveGuys_function");
+	Fno_name.highFivesGuys();
+	Ftest.highFivesGuys();
+	FcopyObj.highFivesGuys();
 
-	Cno_name.beRepaired(50);
-	Sno_name.beRepaired(50);
-	Sno_name.takeDamage(110);
-	std::cout << std::endl << std::endl;
+	print_msg("FragTrap_highFiveGuys_function_one_more_time");
+	Fno_name.highFivesGuys();
+	Ftest.highFivesGuys();
+	FcopyObj.highFivesGuys();
 
-	Sno_name.guardGate();
-	Stest.guardGate();
-	ScopyObj.guardGate();
-
-	Sno_name.guardGate();
-	Stest.guardGate();
-	ScopyObj.guardGate();
+	print_msg("Destructor");
 	return (0);
 }

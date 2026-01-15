@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:07:26 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/14 14:24:10 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/15 15:57:44 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,33 +51,34 @@ ClapTrap::~ClapTrap()
 }
 
 //A function that can be used if another function can be implemented.
-// bool	ClapTrap::isWorking()
-// {
-// 	if (this->hitPoint_ == 0)
-// 	{
-// 		std::cout << "ClapTrap " << this->name_ << " has no hitPoint." << std::endl;
-// 		return (false);
-// 	}
-// 	if (this->energyPoint_ == 0)
-// 	{
-// 		std::cout << "ClapTrap " << this->name_ << " has no energyPoint." << std::endl;
-// 		return (false);
-// 	}
-// 	return (true);
-// }
-
-void	ClapTrap::attack(const std::string& target)
+bool	ClapTrap::isWorking() const
 {
 	if (this->hitPoint_ == 0)
 	{
 		std::cout << "ClapTrap " << this->name_ << " has no hitPoint." << std::endl;
-		return ;
+		return (false);
 	}
 	if (this->energyPoint_ == 0)
 	{
 		std::cout << "ClapTrap " << this->name_ << " has no energyPoint." << std::endl;
-		return ;
+		return (false);
 	}
+	return (true);
+}
+
+void	ClapTrap::showStatus() const
+{
+	std::cout << "Type: " << "ClapTrap" << std::endl;
+	std::cout << "Name: " << this->name_ << std::endl;
+	std::cout << "HP(Hit Point): " << this->hitPoint_ << std::endl;
+	std::cout << "EP(Energy Point): " << this->energyPoint_ << std::endl;
+	std::cout << "AttackDamage: " << this->attackDamage_ << std::endl;
+}
+
+void	ClapTrap::attack(const std::string& target)
+{
+	if (this->isWorking() == false)
+		return ;
 	this->energyPoint_ -= 1;
 	//need to add that it causes its target to lose <attack damage> hit points.
 	std::cout << "ClapTrap " << this->name_ << " attacks " << target\
@@ -86,6 +87,12 @@ void	ClapTrap::attack(const std::string& target)
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
+	if (this->hitPoint_ == 0)
+	{
+		std::cout << "ClapTrap " << this->name_ << "has already stopped working"\
+			<< std::endl;
+		return ;
+	}
 	if (this->hitPoint_ < amount)
 		this->hitPoint_ = 0;
 	else
@@ -96,16 +103,8 @@ void	ClapTrap::takeDamage(unsigned int amount)
 
 void	ClapTrap::beRepaired(unsigned int amount)
 {
-	if (this->hitPoint_ == 0)
-	{
-		std::cout << "ClapTrap " << this->name_ << " has no hitPoint." << std::endl;
+	if (this->isWorking() == false)
 		return ;
-	}
-	if (this->energyPoint_ == 0)
-	{
-		std::cout << "ClapTrap " << this->name_ << " has no energyPoint." << std::endl;
-		return ;
-	}
 	this->energyPoint_ -= 1;
 	this->hitPoint_ += amount;
 	std::cout << "ClapTrap " << this->name_ << " has been repaired by "\

@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 14:30:31 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/14 16:46:57 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/15 16:07:42 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "FragTrap.hpp"
@@ -55,18 +55,35 @@ FragTrap::~FragTrap()
 		<< this->name_ << " has been destroyed." << std::endl;
 }
 
-void	FragTrap::highFivesGuys()
+bool	FragTrap::isWorking() const
 {
 	if (this->hitPoint_ == 0)
 	{
 		std::cout << "FragTrap " << this->name_ << " has no hitPoint." << std::endl;
-		return ;
+		return (false);
 	}
 	if (this->energyPoint_ == 0)
 	{
 		std::cout << "FragTrap " << this->name_ << " has no energyPoint." << std::endl;
-		return ;
+		return (false);
 	}
+	return (true);
+}
+
+void	FragTrap::showStatus() const
+{
+	std::cout << "Type: " << "FragTrap" << std::endl;
+	std::cout << "Name: " << this->name_ << std::endl;
+	std::cout << "HP(Hit Point): " << this->hitPoint_ << std::endl;
+	std::cout << "EP(Energy Point): " << this->energyPoint_ << std::endl;
+	std::cout << "AttackDamage: " << this->attackDamage_ << std::endl;
+	std::cout << "highFivesRequest: " << this->highFivesRequest << std::endl;
+}
+
+void	FragTrap::highFivesGuys()
+{
+	if (this->isWorking() == false)
+		return ;
 	if (this->highFivesRequest == false)
 	{
 		this->highFivesRequest = true;
