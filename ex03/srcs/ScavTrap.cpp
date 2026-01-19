@@ -6,27 +6,22 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:41:39 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/15 16:05:18 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/19 17:30:35 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScavTrap.hpp"
 
-ScavTrap::ScavTrap() : gateKeeperMode(false)
+ScavTrap::ScavTrap() : ClapTrap("no_name", 100, 50, 20), gateKeeperMode(false)
 {
-	this->hitPoint_ = 100;
-	this->energyPoint_ = 50;
-	this->attackDamage_ = 20;
 	// gateKeeperMode = false;
 	std::cout << "Default constructor>> " << "ScavTrap "\
 		<< this->name_ << " has been created.\n" << std::endl;
 }
 
-ScavTrap::ScavTrap(const std::string name) : ClapTrap(name), gateKeeperMode(false)
+ScavTrap::ScavTrap(const std::string name) : ClapTrap(name, 100, 50, 20),\
+					gateKeeperMode(false)
 {
-	this->hitPoint_ = 100;
-	this->energyPoint_ = 50;
-	this->attackDamage_ = 20;
 	// gateKeeperMode = false;
 	std::cout << "String constructor>> " << "ScavTrap "\
 		<< this->name_ << " has been created.\n" << std::endl;

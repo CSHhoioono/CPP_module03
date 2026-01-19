@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:41:59 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/15 15:58:30 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/19 14:11:26 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <string>
 # include <iostream>
 
-class	ScavTrap : public ClapTrap
+class	ScavTrap : virtual public ClapTrap
 {
 	private:
 		bool	gateKeeperMode;
