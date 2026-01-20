@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 14:29:20 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/19 14:11:37 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 14:54:54 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 class FragTrap : virtual public ClapTrap
 {
-	private:
+	protected:
 		bool	highFivesRequest;
 	public:
 		FragTrap();

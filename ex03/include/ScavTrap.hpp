@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 15:41:59 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/19 14:11:26 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 14:54:56 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 class	ScavTrap : virtual public ClapTrap
 {
-	private:
+	protected:
 		bool	gateKeeperMode;
 	public:
 		ScavTrap();

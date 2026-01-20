@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:07:26 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/15 15:57:44 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 13:43:20 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,14 @@ ClapTrap::ClapTrap(const std::string name) : name_(name), hitPoint_(10),\
 					energyPoint_(10), attackDamage_(0)
 {
 	std::cout << "String constructor>> " << "ClapTrap "\
+		<< this->name_ << " has been created.\n" << std::endl;
+}
+
+ClapTrap::ClapTrap(const std::string name, unsigned int hp,\
+		unsigned int ep, unsigned int ad) :\
+	name_(name), hitPoint_(hp), energyPoint_(ep), attackDamage_(ad)
+{
+	std::cout << "Multi constructor>> " << "ClapTrap "\
 		<< this->name_ << " has been created.\n" << std::endl;
 }
 

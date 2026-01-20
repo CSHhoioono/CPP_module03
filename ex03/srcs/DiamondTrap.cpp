@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 17:28:35 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/19 17:36:07 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 15:04:37 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,9 @@ DiamondTrap::DiamondTrap(const std::string name) :\
 		<< this->name_ << " has been created.\n" << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const DiamondTrap& copyObj)
+DiamondTrap::DiamondTrap(const DiamondTrap& copyObj) :\
+		ClapTrap(copyObj.name_ + "_clap_name", copyObj.hitPoint_,\
+				copyObj.energyPoint_, copyObj.attackDamage_)
 {
 	*this = copyObj;
 	std::cout << "Copy constructor>> " << "DiamondTrap "\
@@ -36,8 +38,8 @@ DiamondTrap::DiamondTrap(const DiamondTrap& copyObj)
 
 DiamondTrap&	DiamondTrap::operator=(const DiamondTrap& copyObj)
 {
-	this->DiamondTrap::name_ = copyObj.name_;
-	this->ClapTrap::name_ = copyObj.name_ + "_clap_name";
+	this->DiamondTrap::name_ = copyObj.DiamondTrap::name_;
+	this->ClapTrap::name_ = copyObj.ClapTrap::name_;
 	this->hitPoint_ = copyObj.hitPoint_;
 	this->energyPoint_ = copyObj.energyPoint_;
 	this->attackDamage_ = copyObj.attackDamage_;
@@ -48,7 +50,7 @@ DiamondTrap&	DiamondTrap::operator=(const DiamondTrap& copyObj)
 	return (*this);
 }
 
-ClapTrap::~ClapTrap()
+DiamondTrap::~DiamondTrap()
 {
 	std::cout << "\nDestructor>> " << "DiamondTrap "\
 		<< this->name_ << " has been destroyed." << std::endl;
@@ -82,7 +84,7 @@ void	DiamondTrap::showStatus() const
 
 void	DiamondTrap::attack(const std::string& target)
 {
-	this->ScavTrap::attackDamage_(target);
+	this->ScavTrap::attack(target);
 }
 
 void	DiamondTrap::whoAmI()

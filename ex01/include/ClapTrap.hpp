@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 17:11:13 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/15 15:56:44 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 13:43:26 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ class ClapTrap
 	public:
 		ClapTrap();
 		ClapTrap(const std::string name);
+		ClapTrap(const std::string name, unsigned int hp,\
+				unsigned int ep, unsigned int ad);
 		ClapTrap(const ClapTrap& copyObj);
 		ClapTrap&	operator=(const ClapTrap& copyObj);
 		virtual ~ClapTrap();

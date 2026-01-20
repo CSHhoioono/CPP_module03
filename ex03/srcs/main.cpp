@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:09:14 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/15 17:30:09 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 14:53:31 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,41 +21,31 @@ static void	print_msg(std::string msg)
 //test case
 int	main(void)
 {
-	print_msg("ClapTrap_Constructor");
-	ClapTrap	Cno_name;
-	ClapTrap	Ctest("Ctest");
-	ClapTrap	CcopyObj(Ctest);
+	print_msg("DiamondTrap Constructor");
+	DiamondTrap	Dno_name;
+	DiamondTrap	Dtest("Dtest");
+	DiamondTrap	DcopyObj(Dtest);
 
-	print_msg("FragTrap_Constructor");
-	FragTrap	Fno_name;
-	FragTrap	Ftest("Ftest");
-	FragTrap	FcopyObj(Ftest);
+	print_msg("DiamondTrap status");
+	Dno_name.showStatus();
+	std::cout << std::endl << std::endl;
+	Dtest.showStatus();
+	std::cout << std::endl << std::endl;
+	DcopyObj.showStatus();
 
-	print_msg("ClapTrap_Status");
-	Cno_name.showStatus();
+	print_msg("DiamondTrap Attack function");
+	Dno_name.attack("target");
 	std::cout << std::endl << std::endl;
-	Ctest.showStatus();
+	Dtest.attack("target");
 	std::cout << std::endl << std::endl;
-	CcopyObj.showStatus();
-	std::cout << std::endl << std::endl;
+	DcopyObj.attack("target");
 
-	print_msg("FragTrap_Status");
-	Fno_name.showStatus();
+	print_msg("DiamondTrap whoAmI function");
+	Dno_name.whoAmI();
 	std::cout << std::endl << std::endl;
-	Ftest.showStatus();
+	Dtest.whoAmI();
 	std::cout << std::endl << std::endl;
-	FcopyObj.showStatus();
-	std::cout << std::endl << std::endl;
-
-	print_msg("FragTrap_highFiveGuys_function");
-	Fno_name.highFivesGuys();
-	Ftest.highFivesGuys();
-	FcopyObj.highFivesGuys();
-
-	print_msg("FragTrap_highFiveGuys_function_one_more_time");
-	Fno_name.highFivesGuys();
-	Ftest.highFivesGuys();
-	FcopyObj.highFivesGuys();
+	DcopyObj.whoAmI();
 
 	print_msg("Destructor");
 	return (0);

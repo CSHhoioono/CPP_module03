@@ -6,19 +6,20 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 14:30:31 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/19 17:32:30 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 13:38:51 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "FragTrap.hpp"
 
-FragTrap::FragTrap() : ClapTrap("no_name", 100, 100, 30), highFivesRequest(false)
+FragTrap::FragTrap() : ClapTrap("no_name", 100, 100, 30),\
+						   highFivesRequest(false)
 {
 	std::cout << "Default constructor>> " << "FragTrap "\
 		<< this->name_ << " has been created.\n" << std::endl;
 }
 
 FragTrap::FragTrap(const std::string name) : ClapTrap(name, 100, 100, 30),\
-						highFivesRequest(false)
+				highFivesRequest(false)
 {
 	std::cout << "String constructor>> " << "FragTrap "\
 		<< this->name_ << " has been created.\n" << std::endl;

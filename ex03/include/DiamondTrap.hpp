@@ -6,7 +6,7 @@
 /*   By: soochoi <soochoi@student.42gyeongsan.kr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 17:27:42 by soochoi           #+#    #+#             */
-/*   Updated: 2026/01/19 16:25:44 by soochoi          ###   ########.fr       */
+/*   Updated: 2026/01/20 14:54:01 by soochoi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <string>
 # include <iostream>
 
-class DiamondTrap : public ScavTrap, public FragTrap//add to inherit class
+class DiamondTrap : public ScavTrap, public FragTrap
 {
 	private:
 		std::string	name_;
